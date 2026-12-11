@@ -34,3 +34,11 @@ document.querySelectorAll('[data-model]').forEach(link => {
     }
   });
 });
+
+const decemberCampaign = document.getElementById('december-campaign');
+if (decemberCampaign) {
+  const currentTime = Date.now();
+  const campaignStart = Date.parse('2026-12-01T00:00:00+09:00');
+  const campaignEnd = Date.parse('2027-01-01T00:00:00+09:00');
+  decemberCampaign.hidden = currentTime < campaignStart || currentTime >= campaignEnd;
+}
