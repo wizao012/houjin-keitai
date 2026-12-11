@@ -23,21 +23,24 @@
 .meta-brand {
   justify-content: space-between;
   gap: 8px;
-  min-height: 52px;
+  min-height: 61px;
+  padding-block: 5px;
   border-bottom: 1px solid #dbe3ef;
 }
-.meta-brand > img { width: min(43%, 156px); }
-.meta-header-actions { display: flex; gap: 5px; }
+.meta-brand > img { width: min(38%, 156px); min-width: 0; }
+.meta-header-actions { display: flex; align-items: center; flex-shrink: 0; gap: 6px; }
 .meta-header-actions > * {
   display: grid;
   align-items: center;
-  width: clamp(68px, 21vw, 90px);
-  min-height: 44px;
+  min-height: 48px;
   padding: 0;
   border: 0;
+  border-radius: 8px;
   background: transparent;
 }
-.meta-header-actions img { width: 100%; }
+.meta-header-call { width: clamp(72px, 23vw, 84px); }
+.meta-header-quote { width: clamp(102px, 29vw, 108px); }
+.meta-header-actions img { width: 100%; height: 48px; }
 .meta-dealer {
   justify-content: center;
   gap: 9px;
@@ -58,8 +61,8 @@
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: contain;
-  max-height: calc(100vh - 162px);
-  max-height: calc(100svh - 162px);
+  max-height: calc(100vh - 174px);
+  max-height: calc(100svh - 174px);
 }
 .meta-contact-rail {
   display: grid;
@@ -68,7 +71,6 @@
 }
 .meta-web, .meta-phone { display: grid; align-items: center; min-height: 44px; }
 .meta-web img, .meta-phone img, .meta-art-link img, .meta-model img { width: 100%; }
-.meta-web:hover, .meta-phone:hover, .meta-art-link:hover, .meta-model:hover { opacity: .88; }
 .meta-art-link { display: block; }
 
 .meta-content { display: grid; gap: 17px; padding: 0 0 6px; }
@@ -129,6 +131,55 @@
 .meta-page .site-footer { padding-inline: var(--space); background: white; color: var(--ink); }
 .meta-page .footer-nav a { color: var(--ink); }
 
+.meta-page :is(.meta-header-call, .meta-header-quote, .meta-web, .meta-phone,
+  .meta-art-link, .meta-model, .meta-dots button, .submit-btn, .tel-modal-cta):not(:disabled) {
+  transition: scale 150ms ease, translate 150ms ease, filter 150ms ease;
+}
+.meta-page :is(.meta-header-call, .meta-header-quote, .meta-web, .meta-phone,
+  .meta-art-link, .meta-model, .meta-dots button, .submit-btn, .tel-modal-cta):active:not(:disabled) {
+  scale: .975;
+  translate: 0 2px;
+  filter: brightness(.9);
+}
+@media (hover: hover) and (pointer: fine) {
+  .meta-page :is(.meta-header-call, .meta-header-quote, .meta-web, .meta-phone,
+    .meta-art-link, .meta-model, .meta-dots button, .submit-btn, .tel-modal-cta):hover:not(:active, :disabled) {
+    translate: 0 -2px;
+    filter: brightness(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .meta-header-quote, .meta-contact-rail .meta-web {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+  .meta-contact-rail .meta-web { border-radius: 999px; }
+  .meta-header-quote::after, .meta-contact-rail .meta-web::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 -48%;
+    width: 38%;
+    pointer-events: none;
+    background: linear-gradient(112deg, transparent, #ffffff55, transparent);
+    animation: meta-cta-shine 4.5s ease-in-out 2;
+  }
+  @keyframes meta-cta-shine {
+    0%, 66% { transform: translateX(0); }
+    85%, 100% { transform: translateX(400%); }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .meta-page :is(.meta-header-call, .meta-header-quote, .meta-web, .meta-phone,
+    .meta-art-link, .meta-model, .meta-dots button, .submit-btn, .tel-modal-cta):not(:disabled) {
+    transition: none;
+  }
+  .meta-page :is(.meta-header-call, .meta-header-quote, .meta-web, .meta-phone,
+    .meta-art-link, .meta-model, .meta-dots button, .submit-btn, .tel-modal-cta):is(:active, :hover):not(:disabled) {
+    scale: none;
+    translate: none;
+  }
 }
