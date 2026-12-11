@@ -121,10 +121,33 @@
   background: #798ca6;
 }
 .meta-dots button[aria-current="true"]::before { width: 17px; border-radius: 8px; background: var(--ink); }
-.meta-questions dl { margin: 5px 0 0; }
-.meta-faq { border-top: 1px solid #dbe3ef; padding: 11px 4px; }
-.meta-faq dt { color: var(--ink); font-size: 15px; font-weight: 700; }
-.meta-faq dd { margin: 5px 0 0; color: #415066; font-size: 14px; line-height: 1.6; }
+.meta-faq-list { margin-top: 5px; border-bottom: 1px solid #dbe3ef; }
+.meta-faq { border-top: 1px solid #dbe3ef; }
+.meta-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 4px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+.meta-faq summary::-webkit-details-marker { display: none; }
+.meta-faq summary::after {
+  content: "";
+  flex: 0 0 8px;
+  height: 8px;
+  margin-right: 5px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.meta-faq[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.meta-faq p { padding: 0 4px 12px; color: #415066; font-size: 14px; line-height: 1.6; }
 
 .meta-page .biz-form-wrap { padding: 13px var(--space) 26px; background: #e9f0f9; scroll-margin-top: 8px; }
 .meta-page .biz-form {
