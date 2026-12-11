@@ -43,9 +43,8 @@ if (decemberCampaign) {
   decemberCampaign.hidden = currentTime < campaignStart || currentTime >= campaignEnd;
 }
 
-const contactDay = document.getElementById('contact-day');
-if (contactDay) {
-  const contactDate = contactDay.querySelector('time');
+const contactDate = document.querySelector('#contact-stock time');
+if (contactDate) {
   const tokyoDate = new Intl.DateTimeFormat('ja-JP', {
     timeZone: 'Asia/Tokyo',
     month: 'long',
@@ -58,17 +57,17 @@ if (contactDay) {
     day: '2-digit'
   });
 
-  function refreshContactDay() {
+  function refreshContactDate() {
     const now = new Date();
-    contactDate.textContent = tokyoDate.format(now);
-    const dateParts = Object.fromEntries(
+    const parts = Object.fromEntries(
       isoTokyoDate.formatToParts(now).map(({ type, value }) => [type, value])
     );
-    contactDate.dateTime = [dateParts.year, dateParts.month, dateParts.day].join('-');
+    contactDate.textContent = tokyoDate.format(now) + 'の受付';
+    contactDate.dateTime = [parts.year, parts.month, parts.day].join('-');
+    contactDate.hidden = false;
   }
 
-  refreshContactDay();
-  contactDay.hidden = false;
-  window.addEventListener('pageshow', refreshContactDay);
-  document.addEventListener('visibilitychange', refreshContactDay);
+  refreshContactDate();
+  window.addEventListener('pageshow', refreshContactDate);
+  document.addEventListener('visibilitychange', refreshContactDate);
 }

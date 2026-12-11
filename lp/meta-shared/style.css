@@ -142,8 +142,24 @@
   background: #f3f6fa;
   text-align: center;
 }
-#contact-day { margin-bottom: 5px; color: #102644; font-size: 13px; font-weight: 700; }
-#contact-day time { padding: 2px 6px; border-radius: 3px; background: #102644; color: white; }
+#contact-stock {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-bottom: 7px;
+  color: #ad1e37;
+  font-size: clamp(14px, 4vw, 17px);
+}
+#contact-stock time {
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
 #contact-followup { color: var(--ink); font-size: 14px; font-weight: 700; }
 .meta-page .form-row :is(input, select, textarea) { min-height: 46px; font-size: 16px; }
 .meta-page .submit-btn { animation: none; border-radius: 8px; box-shadow: none; background: var(--gold); color: var(--ink); }
