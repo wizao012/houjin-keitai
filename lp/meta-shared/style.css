@@ -161,22 +161,27 @@
 }
 .meta-form-intro { margin: 0 calc(-1 * var(--form-inset)) 16px; }
 .meta-form-status {
-  padding: 12px var(--form-inset);
+  padding: 0 var(--form-inset) 12px;
   border-bottom: 1px solid #dbe3ef;
-  background: #f3f6fa;
-  text-align: center;
+  background: #edf3fb;
+  text-align: left;
 }
 #contact-stock {
   display: flex;
-  justify-content: center;
   align-items: center;
   flex-wrap: wrap;
   gap: 4px 8px;
-  margin-bottom: 7px;
+  margin-bottom: 8px;
+  padding: 8px 9px;
+  border: 1px solid #ead7c0;
+  border-radius: 6px;
+  background: #fff8eb;
   color: #ad1e37;
-  font-size: clamp(14px, 4vw, 17px);
+  font-size: clamp(13px, 3.6vw, 16px);
+  line-height: 1.35;
 }
 #contact-stock time {
+  flex: 0 0 auto;
   padding: 2px 6px;
   border-radius: 3px;
   background: var(--ink);
@@ -184,7 +189,7 @@
   font-size: 12px;
   font-weight: 700;
 }
-#contact-followup { color: var(--ink); font-size: 14px; font-weight: 700; }
+#contact-followup { color: #415675; font-size: 13px; font-weight: 500; line-height: 1.5; }
 .meta-page .form-row :is(input, select, textarea) { min-height: 46px; font-size: 16px; }
 .meta-page .submit-btn { animation: none; border-radius: 8px; box-shadow: none; background: var(--gold); color: var(--ink); }
 .meta-page .submit-btn:not(:disabled) {
