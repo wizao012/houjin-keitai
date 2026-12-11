@@ -85,7 +85,7 @@
 .meta-promotions > .meta-art-link { margin-inline: var(--space); }
 .meta-offer { display: grid; margin-top: 8px; }
 .meta-terms { padding-inline: var(--space); font-size: 14px; }
-.meta-terms summary, .meta-faq-group summary { min-height: 44px; padding-block: 9px; cursor: pointer; }
+.meta-terms summary { min-height: 44px; padding-block: 9px; cursor: pointer; }
 .meta-terms ul { margin: 0 0 9px; padding-left: 1.4em; }
 .meta-terms li + li { margin-top: 5px; }
 
@@ -93,7 +93,7 @@
 .meta-bundle img { width: 100%; }
 .meta-lineup, .meta-questions { padding-inline: var(--space); }
 .meta-lineup { padding-top: 2px; }
-.meta-questions { padding-block: 3px; }
+.meta-questions { padding-block: 18px 26px; }
 .meta-lineup h2 > img, .meta-questions h2 > img, .meta-form-intro h2 > img { width: 100%; height: auto; }
 .meta-models {
   display: flex;
@@ -121,10 +121,14 @@
   background: #798ca6;
 }
 .meta-dots button[aria-current="true"]::before { width: 17px; border-radius: 8px; background: var(--ink); }
-.meta-faq { border-top: 1px solid #dbe3ef; padding-left: 6px; }
-.meta-faq p { padding: 0 6px 10px; font-size: 14px; }
+.meta-questions dl { margin: 5px 0 0; }
+.meta-faq { border-top: 1px solid #dbe3ef; padding: 11px 4px; }
+.meta-faq dt { color: var(--ink); font-size: 15px; font-weight: 700; }
+.meta-faq dd { margin: 5px 0 0; color: #415066; font-size: 14px; line-height: 1.6; }
 
 .meta-page .biz-form-wrap { padding: 13px var(--space) 26px; background: #e9f0f9; scroll-margin-top: 8px; }
+.meta-form-intro { overflow: hidden; margin-bottom: 10px; border-radius: 8px; background: white; }
+.meta-form-intro p { padding: 10px 12px; text-align: center; font-size: 14px; font-weight: 700; }
 .meta-page .biz-form { border-radius: 8px; padding: 15px; box-shadow: none; border: 1px solid #dbe3ef; }
 .meta-page .form-row :is(input, select, textarea) { min-height: 46px; font-size: 16px; }
 .meta-page .submit-btn { animation: none; border-radius: 8px; box-shadow: none; background: var(--gold); color: var(--ink); }
