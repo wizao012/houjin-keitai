@@ -1,12 +1,15 @@
 .meta-page {
-  --ink: #0d2346;
-  --action: #b91436;
+  --ink: #102644;
+  --surface: #f3f6fa;
+  --night: #071632;
+  --gold: #f2d26e;
   --space: 12px;
-  background: #edf2f8;
+  background: var(--surface);
   color: var(--ink);
+  font-family: Helvetica, Arial, Meiryo, "Hiragino Kaku Gothic ProN", "Hiragino Sans", system-ui, sans-serif;
 }
 
-.meta-page .page-bg { background: #edf2f8; }
+.meta-page .page-bg { background: var(--surface); }
 .meta-page .lp-wrapper { max-width: 480px; background: white; }
 .meta-page :focus-visible { outline: 3px solid #004b93; outline-offset: -3px; }
 .meta-page [hidden] { display: none !important; }
@@ -43,7 +46,7 @@
 .meta-dealer img:first-child { width: 103px; }
 .meta-dealer img:last-child { width: 91px; }
 
-.meta-opening { background: #071632; }
+.meta-opening { background: var(--night); }
 .meta-opening h1 {
   position: absolute;
   width: 1px;
@@ -69,7 +72,7 @@
 .meta-art-link { display: block; }
 
 .meta-content { display: grid; gap: 13px; padding: 0 0 6px; }
-.meta-promotions { background: #071632; padding-block: 6px 5px; color: #fff; }
+.meta-promotions { background: var(--night); padding-block: 6px 5px; color: #fff; }
 .meta-promotions > .meta-art-link { margin-inline: var(--space); }
 .meta-offer { display: grid; margin-top: 8px; }
 .meta-terms { padding-inline: var(--space); font-size: 14px; }
@@ -77,7 +80,7 @@
 .meta-terms ul { margin: 0 0 9px; padding-left: 1.4em; }
 .meta-terms li + li { margin-top: 5px; }
 
-.meta-bundle { background: #071632; }
+.meta-bundle { background: var(--night); }
 .meta-bundle img { width: 100%; }
 .meta-lineup, .meta-questions { padding-inline: var(--space); }
 .meta-lineup h2 > img, .meta-questions h2 > img, .meta-form-intro h2 > img { width: 100%; height: auto; }
@@ -110,14 +113,14 @@
 .meta-faq { border-top: 1px solid #dbe3ef; padding-left: 6px; }
 .meta-faq p { padding: 0 6px 10px; font-size: 14px; }
 
-.meta-page .biz-form-wrap { padding: 13px var(--space) 26px; background: #edf3fa; scroll-margin-top: 8px; }
+.meta-page .biz-form-wrap { padding: 13px var(--space) 26px; background: var(--surface); scroll-margin-top: 8px; }
 .meta-page .biz-form { border-radius: 8px; padding: 15px; box-shadow: none; border: 1px solid #dbe3ef; }
 .meta-page .form-row :is(input, select, textarea) { min-height: 46px; font-size: 16px; }
-.meta-page .submit-btn { animation: none; border-radius: 8px; box-shadow: none; background: var(--action); }
+.meta-page .submit-btn { animation: none; border-radius: 8px; box-shadow: none; background: var(--gold); color: var(--ink); }
 .meta-page .submit-btn:not(:disabled) {
   min-height: 44px;
   aspect-ratio: 900 / 124;
-  background: var(--action) url('./cta-submit.webp') center / 100% auto no-repeat;
+  background: var(--gold) url('./cta-submit.webp') center / 100% auto no-repeat;
   font-size: 0;
 }
 .meta-page .privacy-consent { white-space: normal; font-size: 12px; }
