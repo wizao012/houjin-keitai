@@ -76,6 +76,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
+</div>
+<div class="meta-conversion">
   <section class="meta-bundle" aria-labelledby="bundle-title">
     <h2 id="bundle-title"><img src="../meta-shared/bundle-title.webp" width="960" height="130" alt="当サイト限定 一括案内可能！" loading="lazy" decoding="async"></h2>
     <div>
@@ -84,174 +86,173 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <a class="meta-art-link" href="#contact-form"><img src="../meta-shared/bundle-contact.webp" width="960" height="119" alt="割引は対象のスマホ1回線あたり。税込、適用条件あり。一括で相談する。" loading="lazy" decoding="async"></a>
   </section>
+  <!-- フォーム -->
+  <section class="biz-form-wrap" id="contact-form" aria-labelledby="contact-title">
+    <form class="biz-form" id="leadForm" aria-labelledby="contact-title" aria-describedby="contact-followup" novalidate>
+      <div class="meta-form-intro">
+        <h2 id="contact-title"><img src="../meta-shared/form-title.webp" width="900" height="278" alt="無料見積もり・お問い合わせ。お申し込み後、最短20分で法人向けの個別見積もりを作成" loading="lazy" decoding="async"></h2>
+        <div class="meta-form-status">
+          <p id="contact-stock"><time hidden></time> <strong>端末0円の対象在庫あり！</strong></p>
+          <p id="contact-followup">送信後、担当よりお電話にてご連絡いたします</p>
+        </div>
+      </div>
 
+      <!-- URLパラメータ追跡（GTM/広告計測用） -->
+      <!-- LPパス（自動判定用） -->
+      <input type="hidden" name="lp_path" id="trk-lp_path">
+      <!-- UTM標準（GA4自動連携） -->
+      <input type="hidden" name="utm_source" id="trk-utm_source">
+      <input type="hidden" name="utm_medium" id="trk-utm_medium">
+      <input type="hidden" name="utm_campaign" id="trk-utm_campaign">
+      <input type="hidden" name="utm_term" id="trk-utm_term">
+      <input type="hidden" name="utm_content" id="trk-utm_content">
+      <!-- 配信面・追加情報 -->
+      <input type="hidden" name="placement" id="trk-placement">
+      <input type="hidden" name="keyword" id="trk-keyword">
+      <input type="hidden" name="matchtype" id="trk-matchtype">
+      <!-- クリックID（オフラインCVインポート用） -->
+      <input type="hidden" name="gclid" id="trk-gclid">
+      <input type="hidden" name="fbclid" id="trk-fbclid">
+      <!-- 独自パラメータ（手動メモ・既存互換） -->
+      <input type="hidden" name="lpv" id="trk-lpv">
+      <input type="hidden" name="src" id="trk-src">
+      <input type="hidden" name="camp" id="trk-camp">
+      <input type="hidden" name="ag" id="trk-ag">
+      <input type="hidden" name="ad" id="trk-ad">
+      <input type="hidden" name="pl" id="trk-pl">
+      <input type="hidden" name="kw" id="trk-kw">
+      <input type="hidden" name="mt" id="trk-mt">
+
+      <div class="form-row">
+        <label for="companyType">会社形態 <span>必須</span></label>
+        <select id="companyType" name="company_type" required>
+          <option value="">選択してください</option>
+          <option value="株式会社">株式会社</option>
+          <option value="有限会社">有限会社</option>
+          <option value="個人事業主">個人事業主</option>
+          <option value="その他営利法人">その他営利法人</option>
+          <option value="その他非営利法人">その他非営利法人</option>
+        </select>
+      </div>
+
+      <!-- 個人事業主向け注意喚起 + 書類確認 -->
+      <div id="soleNotice" class="document-check sole-notice" hidden>
+        <div class="document-check-header">
+          <strong>個人事業主の方へ</strong>
+        </div>
+        <p>通信契約には事業確認が必要なため、下記書類が必須となります。</p>
+        <ul class="document-list">
+          <li>青色申告書 または 開業届の控え</li>
+          <li>本人確認書類</li>
+        </ul>
+        <p class="document-check-question">書類のご準備状況をお選びください</p>
+        <div class="document-check-options">
+          <label class="document-check-radio">
+            <input type="radio" name="doc_check_sole" value="yes" data-allow-submit="true">
+            <span>はい、青色申告書または開業届があります。（またはすぐに準備可能）</span>
+          </label>
+          <label class="document-check-radio">
+            <input type="radio" name="doc_check_sole" value="no" data-allow-submit="false">
+            <span>いいえ、書類はありません。</span>
+          </label>
+        </div>
+        <div class="document-check-deny" data-deny-for="sole" hidden>
+          ※書類のご提示が必須のため、お申し込みをお受けできません。<br>
+          　ご不明点があればお電話にてご相談ください：050-1791-6247
+        </div>
+      </div>
+
+      <!-- 法人系向け書類確認 -->
+      <div id="corpNotice" class="document-check corp-notice" hidden>
+        <div class="document-check-header">
+          <strong>お申し込みに必要な書類</strong>
+        </div>
+        <p>通信契約には法人確認が必要なため、下記書類が必須となります。</p>
+        <ul class="document-list">
+          <li>履歴事項全部証明書（登記簿謄本）</li>
+          <li>本人確認書類</li>
+        </ul>
+        <p class="document-check-question">登記簿謄本のご準備状況をお選びください</p>
+        <div class="document-check-options">
+          <label class="document-check-radio">
+            <input type="radio" name="doc_check_corp" value="yes" data-allow-submit="true">
+            <span>はい、登記簿謄本を取得済です。（またはすぐに準備可能）</span>
+          </label>
+          <label class="document-check-radio">
+            <input type="radio" name="doc_check_corp" value="no" data-allow-submit="false">
+            <span>いいえ、書類はありません。</span>
+          </label>
+        </div>
+        <div class="document-check-deny" data-deny-for="corp" hidden>
+          ※登記簿謄本のご提示が必須のため、お申し込みをお受けできません。<br>
+          　ご不明点があればお電話にてご相談ください：050-1791-6247
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="companyName">会社名・屋号 <span>必須</span></label>
+        <input id="companyName" type="text" name="company_name" placeholder="例）〇〇商事 / 〇〇屋" required>
+        <p class="form-error" id="err-companyName"></p>
+      </div>
+
+      <div class="form-row">
+        <label for="contactName">ご担当者名 <span>必須</span></label>
+        <input id="contactName" type="text" name="name" placeholder="例）山田 太郎" required>
+        <p class="form-error" id="err-contactName"></p>
+      </div>
+
+      <div class="form-row">
+        <label for="tel">電話番号 <span>必須</span></label>
+        <input id="tel" type="tel" name="tel" placeholder="例）09012345678" required pattern="[0-9\-]+">
+      </div>
+
+      <div class="form-row">
+        <label for="email">メールアドレス <span>必須</span></label>
+        <input id="email" type="email" name="email" placeholder="例）info@example.com" required>
+      </div>
+
+      <div class="form-row">
+        <label for="prefecture">都道府県 <em>任意</em></label>
+        <select id="prefecture" name="prefecture">
+          <option value="">選択してください</option>
+          <option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option>
+          <option>秋田県</option><option>山形県</option><option>福島県</option><option>茨城県</option>
+          <option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option>
+          <option>東京都</option><option>神奈川県</option><option>新潟県</option><option>富山県</option>
+          <option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option>
+          <option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option>
+          <option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option>
+          <option>奈良県</option><option>和歌山県</option><option>鳥取県</option><option>島根県</option>
+          <option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option>
+          <option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option>
+          <option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option>
+          <option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="contact_time">ご連絡希望時間 <em>任意</em></label>
+        <select id="contact_time" name="contact_time">
+          <option value="">指定なし</option>
+          <option value="9:00~11:00">9:00～11:00</option>
+          <option value="11:00~13:00">11:00～13:00</option>
+          <option value="13:00~15:00">13:00～15:00</option>
+          <option value="15:00~17:00">15:00～17:00</option>
+          <option value="17:00~18:00">17:00～18:00</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="message">お問い合わせ内容 <em>任意</em></label>
+        <textarea id="message" name="message" rows="4" placeholder="例）来月1日までに、初期設定済みの社用スマホが10台必要です。"></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">この内容で送信する ＞</button>
+      <p class="privacy-consent"><a href="https://012grp.co.jp/policy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意の上、送信してください</p>
+      <p class="bottom-note">※個人利用目的でのお申し込みは対象外です。</p>
+    </form>
+  </section>
 </div>
-<!-- フォーム -->
-<section class="biz-form-wrap" id="contact-form" aria-labelledby="contact-title">
-  <form class="biz-form" id="leadForm" aria-labelledby="contact-title" aria-describedby="contact-followup" novalidate>
-    <div class="meta-form-intro">
-      <h2 id="contact-title"><img src="../meta-shared/form-title.webp" width="900" height="278" alt="無料見積もり・お問い合わせ。お申し込み後、最短20分で法人向けの個別見積もりを作成" loading="lazy" decoding="async"></h2>
-      <div class="meta-form-status">
-        <p id="contact-stock"><time hidden></time> <strong>端末0円の対象在庫あり！</strong></p>
-        <p id="contact-followup">送信後、担当よりお電話にてご連絡いたします</p>
-      </div>
-    </div>
-
-    <!-- URLパラメータ追跡（GTM/広告計測用） -->
-    <!-- LPパス（自動判定用） -->
-    <input type="hidden" name="lp_path" id="trk-lp_path">
-    <!-- UTM標準（GA4自動連携） -->
-    <input type="hidden" name="utm_source" id="trk-utm_source">
-    <input type="hidden" name="utm_medium" id="trk-utm_medium">
-    <input type="hidden" name="utm_campaign" id="trk-utm_campaign">
-    <input type="hidden" name="utm_term" id="trk-utm_term">
-    <input type="hidden" name="utm_content" id="trk-utm_content">
-    <!-- 配信面・追加情報 -->
-    <input type="hidden" name="placement" id="trk-placement">
-    <input type="hidden" name="keyword" id="trk-keyword">
-    <input type="hidden" name="matchtype" id="trk-matchtype">
-    <!-- クリックID（オフラインCVインポート用） -->
-    <input type="hidden" name="gclid" id="trk-gclid">
-    <input type="hidden" name="fbclid" id="trk-fbclid">
-    <!-- 独自パラメータ（手動メモ・既存互換） -->
-    <input type="hidden" name="lpv" id="trk-lpv">
-    <input type="hidden" name="src" id="trk-src">
-    <input type="hidden" name="camp" id="trk-camp">
-    <input type="hidden" name="ag" id="trk-ag">
-    <input type="hidden" name="ad" id="trk-ad">
-    <input type="hidden" name="pl" id="trk-pl">
-    <input type="hidden" name="kw" id="trk-kw">
-    <input type="hidden" name="mt" id="trk-mt">
-
-    <div class="form-row">
-      <label for="companyType">会社形態 <span>必須</span></label>
-      <select id="companyType" name="company_type" required>
-        <option value="">選択してください</option>
-        <option value="株式会社">株式会社</option>
-        <option value="有限会社">有限会社</option>
-        <option value="個人事業主">個人事業主</option>
-        <option value="その他営利法人">その他営利法人</option>
-        <option value="その他非営利法人">その他非営利法人</option>
-      </select>
-    </div>
-
-    <!-- 個人事業主向け注意喚起 + 書類確認 -->
-    <div id="soleNotice" class="document-check sole-notice" hidden>
-      <div class="document-check-header">
-        <strong>個人事業主の方へ</strong>
-      </div>
-      <p>通信契約には事業確認が必要なため、下記書類が必須となります。</p>
-      <ul class="document-list">
-        <li>青色申告書 または 開業届の控え</li>
-        <li>本人確認書類</li>
-      </ul>
-      <p class="document-check-question">書類のご準備状況をお選びください</p>
-      <div class="document-check-options">
-        <label class="document-check-radio">
-          <input type="radio" name="doc_check_sole" value="yes" data-allow-submit="true">
-          <span>はい、青色申告書または開業届があります。（またはすぐに準備可能）</span>
-        </label>
-        <label class="document-check-radio">
-          <input type="radio" name="doc_check_sole" value="no" data-allow-submit="false">
-          <span>いいえ、書類はありません。</span>
-        </label>
-      </div>
-      <div class="document-check-deny" data-deny-for="sole" hidden>
-        ※書類のご提示が必須のため、お申し込みをお受けできません。<br>
-        　ご不明点があればお電話にてご相談ください：050-1791-6247
-      </div>
-    </div>
-
-    <!-- 法人系向け書類確認 -->
-    <div id="corpNotice" class="document-check corp-notice" hidden>
-      <div class="document-check-header">
-        <strong>お申し込みに必要な書類</strong>
-      </div>
-      <p>通信契約には法人確認が必要なため、下記書類が必須となります。</p>
-      <ul class="document-list">
-        <li>履歴事項全部証明書（登記簿謄本）</li>
-        <li>本人確認書類</li>
-      </ul>
-      <p class="document-check-question">登記簿謄本のご準備状況をお選びください</p>
-      <div class="document-check-options">
-        <label class="document-check-radio">
-          <input type="radio" name="doc_check_corp" value="yes" data-allow-submit="true">
-          <span>はい、登記簿謄本を取得済です。（またはすぐに準備可能）</span>
-        </label>
-        <label class="document-check-radio">
-          <input type="radio" name="doc_check_corp" value="no" data-allow-submit="false">
-          <span>いいえ、書類はありません。</span>
-        </label>
-      </div>
-      <div class="document-check-deny" data-deny-for="corp" hidden>
-        ※登記簿謄本のご提示が必須のため、お申し込みをお受けできません。<br>
-        　ご不明点があればお電話にてご相談ください：050-1791-6247
-      </div>
-    </div>
-
-    <div class="form-row">
-      <label for="companyName">会社名・屋号 <span>必須</span></label>
-      <input id="companyName" type="text" name="company_name" placeholder="例）〇〇商事 / 〇〇屋" required>
-      <p class="form-error" id="err-companyName"></p>
-    </div>
-
-    <div class="form-row">
-      <label for="contactName">ご担当者名 <span>必須</span></label>
-      <input id="contactName" type="text" name="name" placeholder="例）山田 太郎" required>
-      <p class="form-error" id="err-contactName"></p>
-    </div>
-
-    <div class="form-row">
-      <label for="tel">電話番号 <span>必須</span></label>
-      <input id="tel" type="tel" name="tel" placeholder="例）09012345678" required pattern="[0-9\-]+">
-    </div>
-
-    <div class="form-row">
-      <label for="email">メールアドレス <span>必須</span></label>
-      <input id="email" type="email" name="email" placeholder="例）info@example.com" required>
-    </div>
-
-    <div class="form-row">
-      <label for="prefecture">都道府県 <em>任意</em></label>
-      <select id="prefecture" name="prefecture">
-        <option value="">選択してください</option>
-        <option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option>
-        <option>秋田県</option><option>山形県</option><option>福島県</option><option>茨城県</option>
-        <option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option>
-        <option>東京都</option><option>神奈川県</option><option>新潟県</option><option>富山県</option>
-        <option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option>
-        <option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option>
-        <option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option>
-        <option>奈良県</option><option>和歌山県</option><option>鳥取県</option><option>島根県</option>
-        <option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option>
-        <option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option>
-        <option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option>
-        <option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option>
-      </select>
-    </div>
-
-    <div class="form-row">
-      <label for="contact_time">ご連絡希望時間 <em>任意</em></label>
-      <select id="contact_time" name="contact_time">
-        <option value="">指定なし</option>
-        <option value="9:00~11:00">9:00～11:00</option>
-        <option value="11:00~13:00">11:00～13:00</option>
-        <option value="13:00~15:00">13:00～15:00</option>
-        <option value="15:00~17:00">15:00～17:00</option>
-        <option value="17:00~18:00">17:00～18:00</option>
-      </select>
-    </div>
-
-    <div class="form-row">
-      <label for="message">お問い合わせ内容 <em>任意</em></label>
-      <textarea id="message" name="message" rows="4" placeholder="例）来月1日までに、初期設定済みの社用スマホが10台必要です。"></textarea>
-    </div>
-
-    <button type="submit" class="submit-btn" id="submitBtn">この内容で送信する ＞</button>
-    <p class="privacy-consent"><a href="https://012grp.co.jp/policy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意の上、送信してください</p>
-    <p class="bottom-note">※個人利用目的でのお申し込みは対象外です。</p>
-  </form>
-</section>
 <section class="meta-questions" aria-labelledby="faq-title">
   <h2 id="faq-title"><img src="../meta-shared/faq-title.webp" width="900" height="100" alt="よくある質問" loading="lazy" decoding="async"></h2>
   <div class="meta-faq-list">

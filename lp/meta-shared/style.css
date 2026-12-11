@@ -80,7 +80,7 @@
 .meta-web img, .meta-phone img, .meta-art-link img, .meta-model img { width: 100%; }
 .meta-art-link { display: block; }
 
-.meta-content { display: grid; gap: 17px; padding: 0 0 6px; }
+.meta-content { display: grid; gap: 17px; padding-bottom: 6px; }
 .meta-promotions { background: var(--night); padding-block: 6px 5px; color: #fff; }
 .meta-promotions > .meta-art-link { margin-inline: var(--space); }
 .meta-offer { display: grid; margin-top: 8px; }
@@ -89,7 +89,7 @@
 .meta-terms ul { margin: 0 0 9px; padding-left: 1.4em; }
 .meta-terms li + li { margin-top: 5px; }
 
-.meta-bundle { background: var(--night); }
+.meta-conversion { background: var(--night); }
 .meta-bundle img { width: 100%; }
 .meta-lineup, .meta-questions { padding-inline: var(--space); }
 .meta-lineup { padding-top: 2px; }
@@ -149,14 +149,15 @@
 .meta-faq[open] summary::after { transform: translateY(2px) rotate(225deg); }
 .meta-faq p { padding: 0 4px 12px; color: #415066; font-size: 14px; line-height: 1.6; }
 
-.meta-page .biz-form-wrap { padding: 13px var(--space) 26px; background: #e9f0f9; scroll-margin-top: 8px; }
+.meta-page .biz-form-wrap { padding: 22px max(var(--space), 4%) 32px; background: transparent; scroll-margin-top: 8px; }
 .meta-page .biz-form {
   --form-inset: 15px;
   overflow: hidden;
-  border: 1px solid #dbe3ef;
-  border-radius: 10px;
+  border: 1px solid #c7d2e2;
+  border-radius: 13px;
   padding: 0 var(--form-inset) var(--form-inset);
-  box-shadow: none;
+  background: white;
+  box-shadow: 0 16px 32px #0006, 0 3px 8px #0004;
 }
 .meta-form-intro { margin: 0 calc(-1 * var(--form-inset)) 16px; }
 .meta-form-status {
