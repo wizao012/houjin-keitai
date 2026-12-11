@@ -6,15 +6,19 @@
   --muted: #465a75;
   --action: #c60021;
   --gold: #ffe477;
-  --gutter: clamp(16px, 5vw, 44px);
-  --section-space: clamp(38px, 8vw, 68px);
+  --gutter: clamp(16px, 5cqw, 44px);
+  --section-space: clamp(38px, 8cqw, 68px);
   --round: 14px;
   background: #e5edf7;
   color: var(--ink);
 }
 
 .meta-page .page-bg { background: #e5edf7; }
-.meta-page .lp-wrapper { max-width: 880px; background: #fff; }
+.meta-page .lp-wrapper {
+  max-width: 480px;
+  container-type: inline-size;
+  background: #fff;
+}
 .meta-page :focus-visible { outline: 3px solid #bd5900; outline-offset: 3px; }
 .meta-page [hidden] { display: none !important; }
 
@@ -23,18 +27,18 @@
 .meta-brand {
   justify-content: space-between;
   min-height: 48px;
-  padding-inline: clamp(8px, 3vw, 36px);
+  padding-inline: clamp(8px, 3cqw, 36px);
   gap: 7px;
   border-bottom: 1px solid var(--line);
 }
-.meta-brand img { width: clamp(108px, 35vw, 156px); }
+.meta-brand img { width: clamp(108px, 35cqw, 156px); }
 .meta-header-actions { display: flex; align-items: center; gap: 5px; }
 .meta-header-actions > * {
   display: inline-flex;
   min-height: 42px;
   align-items: center;
   justify-content: center;
-  padding: 4px clamp(6px, 2vw, 14px);
+  padding: 4px clamp(6px, 2cqw, 14px);
   border-radius: 7px;
   font-size: 11px;
   font-weight: 800;
@@ -84,7 +88,7 @@
   line-height: 1.35;
 }
 .meta-web small { font-size: 11px; font-weight: 700; }
-.meta-web strong { font-size: clamp(15px, 4.5vw, 21px); font-weight: 900; }
+.meta-web strong { font-size: clamp(15px, 4.5cqw, 21px); font-weight: 900; }
 .meta-web::after {
   content: '';
   position: absolute;
@@ -113,7 +117,7 @@
 .meta-section { padding: var(--section-space) var(--gutter); }
 .meta-section h2 {
   margin: 0 0 22px;
-  font-size: clamp(23px, 5.6vw, 36px);
+  font-size: clamp(23px, 5.6cqw, 36px);
   font-weight: 900;
   line-height: 1.28;
   letter-spacing: -.035em;
@@ -152,7 +156,7 @@
 .meta-reasons dt {
   padding-left: 12px;
   border-left: 4px solid #1870ac;
-  font-size: clamp(16px, 4.2vw, 20px);
+  font-size: clamp(16px, 4.2cqw, 20px);
   font-weight: 900;
   line-height: 1.3;
 }
@@ -173,13 +177,13 @@
 .meta-prices dd { margin: 0; font-weight: 900; line-height: 1; }
 .meta-prices dd strong {
   font-family: Arial, "Noto Sans JP", sans-serif;
-  font-size: clamp(39px, 13vw, 66px);
+  font-size: clamp(39px, 13cqw, 66px);
   font-weight: 900;
   letter-spacing: -.06em;
 }
-.meta-price-primary dd strong { font-size: clamp(68px, 22vw, 108px); }
+.meta-price-primary dd strong { font-size: clamp(68px, 22cqw, 108px); }
 .meta-prices dd span { margin-left: 3px; font-size: 18px; }
-.meta-price-primary dd span { font-size: clamp(26px, 8vw, 38px); }
+.meta-price-primary dd span { font-size: clamp(26px, 8cqw, 38px); }
 .meta-prices small { font-size: 11px; font-weight: 700; }
 .meta-prices dd small { margin-left: 4px; }
 .meta-offers .meta-web { margin: 16px 0 0; }
@@ -215,7 +219,7 @@
 .meta-model-photo { display: grid; place-items: center; padding: 14px; background: var(--paper); }
 .meta-model-photo img { max-width: 100%; width: auto; height: 112px; object-fit: contain; mix-blend-mode: multiply; }
 .meta-model-info { display: flex; flex-direction: column; align-items: flex-start; padding: 14px; }
-.meta-model h3 { font-size: clamp(18px, 5.4vw, 25px); line-height: 1.25; }
+.meta-model h3 { font-size: clamp(18px, 5.4cqw, 25px); line-height: 1.25; }
 .meta-model .model-offer { margin-top: 5px; color: #a20019; font-size: 15px; font-weight: 900; }
 .meta-model .model-detail { margin: 2px 0 9px; color: var(--muted); font-size: 12px; }
 .meta-model a {
@@ -311,9 +315,9 @@
 .meta-page .form-pre-card { width: 100%; margin-bottom: 0; border: 0; border-radius: var(--round) var(--round) 0 0; background: var(--paper); box-shadow: none; }
 .meta-page .form-pre-card-text, .meta-page .form-pre-card-text em { color: var(--ink); }
 .meta-page .form-pre-card-text { white-space: normal; }
-.meta-page .biz-form { border: 0; border-radius: 0 0 var(--round) var(--round); padding: clamp(15px, 5vw, 32px); }
-.meta-page .form-pre-card + .biz-form { padding-top: clamp(18px, 5vw, 32px); }
-.meta-page .biz-form h2 { font-size: clamp(20px, 5.5vw, 27px); line-height: 1.35; }
+.meta-page .biz-form { border: 0; border-radius: 0 0 var(--round) var(--round); padding: clamp(15px, 5cqw, 32px); }
+.meta-page .form-pre-card + .biz-form { padding-top: clamp(18px, 5cqw, 32px); }
+.meta-page .biz-form h2 { font-size: clamp(20px, 5.5cqw, 27px); line-height: 1.35; }
 .meta-page .form-lead { color: var(--muted); font-size: 13px; text-wrap: balance; }
 .meta-page .form-row { margin-bottom: 18px; }
 .meta-page .form-row label { margin-bottom: 6px; font-size: 14px; }
@@ -325,44 +329,6 @@
 .meta-page .privacy-consent { font-size: 12px; white-space: normal; }
 .meta-page .site-footer { padding: 24px var(--gutter); background: #fff; color: var(--ink); }
 .meta-page .footer-nav a { color: var(--ink); min-height: 36px; display: inline-flex; align-items: center; }
-
-@media (min-width: 640px) {
-  .meta-opening {
-    display: grid;
-    grid-template-columns: minmax(0, 55%) minmax(0, 45%);
-    grid-template-rows: 1fr auto 1fr;
-    column-gap: 0;
-    color: #fff;
-  }
-  .meta-art { grid-column: 1; grid-row: 1 / -1; max-height: min(640px, calc(100svh - 81px)); }
-  .meta-opening h1 {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: end;
-    position: static;
-    width: auto;
-    height: auto;
-    margin: 24px 24px 14px;
-    clip-path: none;
-    font-size: clamp(26px, 4vw, 38px);
-    line-height: 1.3;
-    letter-spacing: -.035em;
-    text-wrap: balance;
-  }
-  .meta-opening h1 span { display: inline-block; }
-  .meta-opening .meta-web { grid-column: 2; grid-row: 2; margin-inline: 24px; }
-  .meta-opening .meta-phone { grid-column: 2; grid-row: 3; align-self: start; }
-  .meta-reasons { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .meta-reasons div, .meta-reasons div:last-child { border-top: 2px solid var(--line); border-bottom: 0; }
-  .meta-prices { grid-template-columns: 1.3fr 1fr 1fr; align-items: stretch; }
-  .meta-prices .meta-price-primary { grid-column: auto; }
-  .meta-prices > div { display: flex; flex-direction: column; justify-content: center; }
-  .meta-offers .meta-web { max-width: 380px; margin-inline: auto; }
-  .meta-model { grid-template-columns: 45% minmax(0, 1fr); grid-template-rows: minmax(170px, auto); }
-  .meta-model-info { justify-content: center; padding: 19px; }
-  .meta-model a { margin-top: 3px; }
-  .meta-model-photo img { height: 138px; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
