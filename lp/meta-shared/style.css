@@ -1,0 +1,92 @@
+:root {
+  --ink: #071b3f;
+  --night: #071637;
+  --paper: #f3f6fc;
+  --offer: #fff38f;
+  --action: #d80017;
+}
+
+.meta-page { background: #eaf0f9; }
+.meta-page .lp-wrapper { max-width: 480px; background: white; }
+.meta-header { background: white; color: var(--ink); text-align: center; }
+.meta-brand, .meta-dealer { display: flex; justify-content: center; align-items: center; }
+.meta-brand { height: 39px; border-bottom: 1px solid #e3e8f2; }
+.meta-brand img { width: 156px; }
+.meta-dealer { height: 34px; gap: 10px; font-size: 12px; font-weight: 800; }
+.meta-dealer img { width: 103px; }
+.meta-dealer span { border-left: 1px solid #cbd4e3; padding-left: 10px; }
+
+.meta-opening { background: var(--night); }
+.meta-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  object-position: center;
+  max-height: calc(100vh - 145px);
+  max-height: calc(100svh - 145px);
+}
+.meta-web {
+  display: flex;
+  min-height: 57px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  margin: 5px 9px 5px;
+  padding: 7px 23px;
+  border-radius: 9px;
+  background: var(--action);
+  color: white;
+  text-align: center;
+  line-height: 1.3;
+}
+.meta-web small { font-size: 11px; font-weight: 800; }
+.meta-web strong { font-size: clamp(15px, 4.5vw, 21px); font-weight: 900; }
+.meta-web::after { content: '›'; position: absolute; right: 10px; font-size: 24px; }
+.meta-phone { display: flex; min-height: 46px; justify-content: center; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: white; font-weight: 800; font-size: 16px; padding: 5px 10px; }
+.meta-phone small { font-size: 11px; }
+.meta-page :focus-visible { outline: 3px solid #ffbd35; outline-offset: 3px; }
+
+.meta-section { padding: 33px 18px; color: var(--ink); }
+.meta-section:nth-child(even) { background: var(--paper); }
+.meta-section h2 { font-size: clamp(21px, 6vw, 29px); line-height: 1.35; margin: 0 0 16px; }
+.meta-section p + p { margin-top: 10px; }
+.meta-section p, .meta-section li, .meta-section dd { font-size: 14px; }
+.meta-problems, .meta-steps { margin: 0; padding-left: 1.4em; }
+.meta-problems li + li, .meta-steps li + li { margin-top: 8px; }
+.meta-points { margin: 0; }
+.meta-points dt { padding-top: 11px; font-weight: 850; }
+.meta-points dt:not(:first-child) { border-top: 1px solid #d8e1ee; }
+.meta-points dd { margin: 3px 0 12px; }
+.meta-price { width: 100%; border-collapse: collapse; font-size: 14px; }
+.meta-price th, .meta-price td { border-bottom: 1px solid #d8e1ee; text-align: left; padding: 9px 5px; }
+.meta-price td { font-weight: 800; }
+.meta-section .meta-note { font-size: 12px; margin-top: 12px; color: #43526d; }
+.meta-section .meta-web { margin: 16px 0 0; }
+.meta-faq { border-top: 1px solid #d8e1ee; }
+.meta-faq:last-child { border-bottom: 1px solid #d8e1ee; }
+.meta-faq summary { padding: 13px 0; cursor: pointer; font-weight: 800; }
+.meta-faq p { margin: 0 0 14px; }
+.meta-models { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 3px 3px 12px; }
+.meta-model { flex: 0 0 90%; scroll-snap-align: start; border: 1px solid #d8e1ee; border-radius: 13px; background: white; padding: 18px; }
+.meta-model h3 { font-size: 22px; }
+.meta-model .model-offer { color: #a40015; font-weight: 900; margin-top: 8px; }
+.meta-model a { display: inline-block; margin-top: 10px; color: #144884; padding: 7px 0; font-weight: 800; text-decoration: underline; }
+.meta-dots { display: flex; justify-content: center; }
+.meta-dots button { width: 36px; height: 36px; border: 0; padding: 0; background: transparent; }
+.meta-dots button::before { content: ''; display: inline-block; width: 10px; height: 10px; background: #a7b5cc; border-radius: 50%; }
+.meta-dots button[aria-current="true"]::before { background: #102f6c; }
+.meta-page #contact-form { scroll-margin-top: 8px; }
+.meta-page [hidden] { display: none !important; }
+
+@media (max-height: 570px) {
+  .meta-brand { height: 34px; }
+  .meta-dealer { height: 30px; }
+  .meta-art { max-height: calc(100svh - 135px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+.meta-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
