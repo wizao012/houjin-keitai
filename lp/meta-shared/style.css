@@ -43,11 +43,18 @@
 .meta-header-actions img { width: 100%; height: 48px; }
 .meta-dealer {
   justify-content: center;
-  gap: 9px;
+  gap: 10px;
   min-height: 31px;
+  padding-block: 4px;
 }
 .meta-dealer img:first-child { width: 103px; }
-.meta-dealer img:last-child { width: 91px; }
+.meta-dealer-label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .045em;
+  white-space: nowrap;
+}
 
 .meta-opening { background: var(--night); }
 .meta-opening h1 {
