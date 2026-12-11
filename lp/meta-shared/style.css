@@ -68,8 +68,10 @@
 .meta-web:hover, .meta-phone:hover, .meta-art-link:hover, .meta-model:hover { opacity: .88; }
 .meta-art-link { display: block; }
 
-.meta-content { display: grid; gap: 13px; padding: 12px 0 6px; }
-.meta-offer { display: grid; }
+.meta-content { display: grid; gap: 13px; padding: 0 0 6px; }
+.meta-promotions { background: #071632; padding-block: 6px 5px; color: #fff; }
+.meta-promotions > .meta-art-link { margin-inline: var(--space); }
+.meta-offer { display: grid; margin-top: 8px; }
 .meta-terms { padding-inline: var(--space); font-size: 14px; }
 .meta-terms summary, .meta-faq-group summary { min-height: 44px; padding-block: 9px; cursor: pointer; }
 .meta-terms ul { margin: 0 0 9px; padding-left: 1.4em; }
