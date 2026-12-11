@@ -88,11 +88,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <!-- フォーム -->
 <section class="biz-form-wrap" id="contact-form" aria-labelledby="contact-title">
-  <div class="meta-form-intro">
-    <h2 id="contact-title"><img src="../meta-shared/form-title.webp" width="900" height="186" alt="24時間受付。無料見積もり・お問い合わせ" loading="lazy" decoding="async"></h2>
-    <p id="contact-followup">送信後、担当よりお電話にてご連絡いたします</p>
-  </div>
-  <form class="biz-form" id="leadForm" aria-describedby="contact-followup" novalidate>
+  <form class="biz-form" id="leadForm" aria-labelledby="contact-title" aria-describedby="contact-followup" novalidate>
+    <div class="meta-form-intro">
+      <h2 id="contact-title"><img src="../meta-shared/form-title.webp" width="900" height="258" alt="24時間受付。無料見積もり。法人向けの個別料金をご案内" loading="lazy" decoding="async"></h2>
+      <div class="meta-form-status">
+        <p id="contact-day" hidden><time></time>のWeb受付</p>
+        <p id="contact-followup">送信後、担当よりお電話にてご連絡いたします</p>
+      </div>
+    </div>
 
     <!-- URLパラメータ追跡（GTM/広告計測用） -->
     <!-- LPパス（自動判定用） -->

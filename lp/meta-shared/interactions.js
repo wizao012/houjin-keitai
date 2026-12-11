@@ -42,3 +42,33 @@ if (decemberCampaign) {
   const campaignEnd = Date.parse('2027-01-01T00:00:00+09:00');
   decemberCampaign.hidden = currentTime < campaignStart || currentTime >= campaignEnd;
 }
+
+const contactDay = document.getElementById('contact-day');
+if (contactDay) {
+  const contactDate = contactDay.querySelector('time');
+  const tokyoDate = new Intl.DateTimeFormat('ja-JP', {
+    timeZone: 'Asia/Tokyo',
+    month: 'long',
+    day: 'numeric'
+  });
+  const isoTokyoDate = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Tokyo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  });
+
+  function refreshContactDay() {
+    const now = new Date();
+    contactDate.textContent = tokyoDate.format(now);
+    const dateParts = Object.fromEntries(
+      isoTokyoDate.formatToParts(now).map(({ type, value }) => [type, value])
+    );
+    contactDate.dateTime = [dateParts.year, dateParts.month, dateParts.day].join('-');
+  }
+
+  refreshContactDay();
+  contactDay.hidden = false;
+  window.addEventListener('pageshow', refreshContactDay);
+  document.addEventListener('visibilitychange', refreshContactDay);
+}
