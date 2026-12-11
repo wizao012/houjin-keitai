@@ -89,7 +89,7 @@
 .meta-terms ul { margin: 0 0 9px; padding-left: 1.4em; }
 .meta-terms li + li { margin-top: 5px; }
 
-.meta-conversion { background: var(--night); }
+.meta-conversion { background: #e8eef6; }
 .meta-bundle img { width: 100%; }
 .meta-lineup, .meta-questions { padding-inline: var(--space); }
 .meta-lineup { padding-top: 2px; }
@@ -157,7 +157,7 @@
   border-radius: 13px;
   padding: 0 var(--form-inset) var(--form-inset);
   background: white;
-  box-shadow: 0 16px 32px #0006, 0 3px 8px #0004;
+  box-shadow: 0 12px 26px #10264425, 0 2px 6px #10264414;
 }
 .meta-form-intro { margin: 0 calc(-1 * var(--form-inset)) 16px; }
 .meta-form-status {
