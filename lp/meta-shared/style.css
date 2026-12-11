@@ -78,6 +78,7 @@
 .meta-terms li + li { margin-top: 5px; }
 
 .meta-bundle { background: #071632; }
+.meta-bundle img { width: 100%; }
 .meta-lineup, .meta-questions { padding-inline: var(--space); }
 .meta-lineup h2 > img, .meta-questions h2 > img, .meta-form-intro h2 > img { width: 100%; height: auto; }
 .meta-models {
