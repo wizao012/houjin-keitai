@@ -75,6 +75,7 @@
 .meta-terms ul { margin: 0 0 9px; padding-left: 1.4em; }
 .meta-terms li + li { margin-top: 5px; }
 
+.meta-bundle { display: grid; gap: 8px; }
 .meta-lineup, .meta-questions { padding-inline: var(--space); }
 .meta-lineup h2 > img, .meta-questions h2 > img, .meta-form-intro h2 > img { width: 100%; height: auto; }
 .meta-models {
