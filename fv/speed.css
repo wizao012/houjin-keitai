@@ -4,7 +4,8 @@
   --red:#ce0c2d; --text-gray:#4b4c52; --space:12px;
   --gutter:clamp(16px,5.33vw,26px);
   --metal:linear-gradient(90deg,#a3a4a8,#fafafa 45%,#c4c6cc 90%,#fafafa);
-  --orange:linear-gradient(103deg,#ef5a30,#f09334);
+  --blue:linear-gradient(110deg,#0063d8,#0035a1);
+  --call:linear-gradient(110deg,#dc1236,#bd0023);
   --title:clamp(25px,7.5vw,36px);
 }
 body {background:var(--surface);font-family:Helvetica,Arial,"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;}
@@ -39,7 +40,7 @@ body {background:var(--surface);font-family:Helvetica,Arial,"Hiragino Kaku Gothi
 }
 .meta-header-call { width: clamp(72px, 23vw, 84px); }
 
-.meta-header-actions img { width: 100%; height: 48px; }
+
 .meta-dealer {
   justify-content: center;
   gap: 10px;
@@ -65,7 +66,13 @@ body {background:var(--surface);font-family:Helvetica,Arial,"Hiragino Kaku Gothi
 }
 
 .meta-brand { border-color:#ddd; }
-.meta-header-call img { filter:grayscale(1); }
+.meta-header-actions .meta-header-call {
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  background:var(--call); color:white; line-height:1.25; font-weight:800;
+  font-size:clamp(11px,3vw,14px);
+}
+.meta-header-call svg, #fvTelCta svg { width:16px; height:16px; }
+.meta-header-call span { display:block; }
 .meta-dealer { position: relative; color:#151619; }
 @media (min-width:341px) {
   .meta-dealer img:first-child { width:114px; }
@@ -96,7 +103,7 @@ body {background:var(--surface);font-family:Helvetica,Arial,"Hiragino Kaku Gothi
 @media (max-width: 400px) and (max-height: 690px) {
   .meta-brand { min-height: 47px; padding-block: 1px; }
   .meta-header-actions > * { min-height: 44px; }
-  .meta-header-actions img { height: 44px; }
+
   .meta-dealer { min-height: 28px; padding-block: 3px; }
 
 }
@@ -134,7 +141,7 @@ body {background:var(--surface);font-family:Helvetica,Arial,"Hiragino Kaku Gothi
 }
 
 .meta-header-actions .meta-header-quote {
-  background:var(--orange);color:white;font-size:clamp(11px,3.15vw,14px);font-weight:800;
+  background:var(--blue);color:white;font-size:clamp(11px,3.15vw,14px);font-weight:800;
   line-height:1.4;place-content:center;text-align:center;padding-inline:6px;letter-spacing:-.045em;
 }
 .meta-header-quote span {font-size:.88em;letter-spacing:.04em;}
@@ -142,24 +149,39 @@ body {background:var(--surface);font-family:Helvetica,Arial,"Hiragino Kaku Gothi
 .meta-contact-rail {display:grid;align-items:center;min-height:var(--rail);background:#fff;}
 .quote-block {text-align:center;background:white;padding:0 4%;line-height:1.24;}
 .quote-block p {font-weight:750;font-size:clamp(14px,4.25vw,20px);letter-spacing:.03em;margin-bottom:4px;}
-.quote-block p strong {font-size:1.2em;color:#d84b1a;}
+.quote-block p strong {font-size:1.2em;color:#0046b6;}
 .quote-primary, .meta-page .submit-btn, #afterHoursFormBtn {
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:var(--orange);color:white;border-radius:99px;position:relative;
+  background:var(--blue);color:white;border-radius:99px;position:relative;
   overflow:hidden;isolation:isolate;touch-action:manipulation;
-  text-shadow:0 1px 2px #8e2b1036;font-weight:800;min-height:56px;
+  text-shadow:0 1px 2px #082b6636;font-weight:800;min-height:56px;
   transition:filter .18s,transform .18s;
 }
-.quote-primary {min-height:clamp(55px,17.25vw,79px);gap:2px;}
+.quote-primary {min-height:clamp(55px,17.25vw,79px);gap:2px;box-shadow:0 3px 0 #002b7e,0 5px 9px #00226a22;}
 .quote-primary strong {font-size:clamp(21px,6.85vw,32px);letter-spacing:.018em;line-height:1.15;}
 .quote-primary span {font-size:clamp(13px,4vw,18px);letter-spacing:.065em;}
 @media(prefers-reduced-motion:no-preference){
   .quote-primary::after {
     content:"";position:absolute;inset:0 auto 0 -46%;width:38%;
     background:linear-gradient(110deg,transparent 15%,#fff7 52%,transparent 85%);
-    animation:sweep-quote 4s 1.4s ease-in-out infinite;pointer-events:none;
+    animation:sweep-quote 5s 1.82s ease-in-out infinite;pointer-events:none;
   }
   @keyframes sweep-quote {0%{transform:translateX(0)} 25%,100%{transform:translateX(420%)}}
+  .quote-primary, #fvTelCta, #afterHoursFormBtn, .tel-modal-cta,
+  .meta-page .submit-btn:not(:disabled), .meta-header-actions > *, .thanks-tel-num {
+    --lift:-3px;
+    animation:button-bounce 5s 1.2s ease-in-out infinite;
+  }
+  .meta-header-actions > * { --lift:-1.5px; animation-delay:2.6s; }
+  #fvTelCta, .meta-header-actions .meta-header-call { animation-delay:3.5s; }
+  @keyframes button-bounce {
+    0%, 7%, 13%, 100% {translate:0 0;}
+    3.5% {translate:0 var(--lift);}
+    10% {translate:0 calc(var(--lift) * .34);}
+  }
+  :is(.meta-header-actions > *, .quote-primary, #fvTelCta, #afterHoursFormBtn, .tel-modal-cta, .submit-btn):is(:focus-visible,:hover,:active) {
+    animation-play-state:paused;
+  }
   .quote-primary:active, .meta-page .submit-btn:active {transform:scale(.98);}
 }
 @media(max-height:570px) {
@@ -226,7 +248,7 @@ details[open]>summary::after {background-size:100% 2px,0 0;}
 .product-price b {font:bold 2.8em/.79 Helvetica,Arial,sans-serif;margin-inline:.08em;}
 .product p {font-size:clamp(12px,3.55vw,16px);font-weight:500;line-height:1.5;}
 .product a,.office a {display:inline-flex;align-items:center;gap:.65em;font-size:clamp(13px,3.8vw,17px);font-weight:750;min-height:44px;letter-spacing:-.035em;}
-.product a::after,.office a::after {content:"";width:.48em;height:.48em;transform:rotate(45deg);border:solid #ea5927;border-width:2px 2px 0 0;}
+.product a::after,.office a::after {content:"";width:.48em;height:.48em;transform:rotate(45deg);border:solid #0051bc;border-width:2px 2px 0 0;}
 .product a {margin-bottom:-10px;}
 .availability {padding:12px var(--gutter);background:#f7f7f8;}
 .other-models {display:grid;grid-template-columns:1fr 1fr;text-align:center;padding:26px 2% 20px;}
@@ -285,8 +307,8 @@ details[open]>summary::after {background-size:100% 2px,0 0;}
 .meta-faq summary::before {content:"Q";color:var(--red);font:bold 1.3em/1 Helvetica,sans-serif;}
 .meta-faq summary::after {margin-left:auto;}
 .meta-faq p {padding:0 12px 18px 0;font-size:15px;}
-#fvTelCta {display:flex;align-items:center;flex-direction:column;line-height:1.3;margin:22px auto 30px;width:fit-content;}
-#fvTelCta span {font-size:15px;font-weight:700;}
+#fvTelCta {display:flex;align-items:center;flex-direction:column;line-height:1.3;margin:18px auto 30px;width:92%;color:white;background:var(--call);border-radius:99px;padding:10px 4px;}
+#fvTelCta span {display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;}
 #fvTelCta strong {font:bold clamp(24px,7.3vw,34px)/1.4 Helvetica,Arial,sans-serif;}
 #fvTelCta small {font-size:13px;}
 .site-footer {padding:24px 12px;background:#f3f3f5;color:var(--ink);border-top:1px solid var(--line);}
@@ -294,14 +316,15 @@ details[open]>summary::after {background-size:100% 2px,0 0;}
 .footer-nav a {color:var(--ink);font-size:12px;display:inline-grid;align-items:center;min-height:44px;}
 .footer-copy {font-size:12px;opacity:1;color:var(--text-gray);}
 #afterHoursFormBtn {font-size:18px;min-height:52px;margin-block:16px;}
-.tel-modal-cta {background:var(--ink);box-shadow:none;padding-inline:6px;gap:6px;}
+.tel-modal-cta {background:var(--call);box-shadow:none;padding-inline:6px;gap:6px;}
 .tel-modal-cta svg {width:20px;height:20px;}
 .tel-modal-num {font-size:clamp(18px,5.9vw,24px);white-space:nowrap;}
 .quote-done .thanks-callback-note {border:0;background:#f4f5f7;}
 .quote-done .thanks-divider {background:var(--line);}
 .quote-done .page {max-width:480px;margin:auto;background:white;min-height:100vh;}
 .quote-done .thanks-title {color:var(--ink);font-size:26px;line-height:1.35;}
-.quote-done .thanks-text strong,.quote-done .thanks-tel-num {color:var(--red);}
+.quote-done .thanks-text strong {color:#0046b6;}
+.quote-done .thanks-tel-num {display:block;border-radius:99px;background:var(--call);padding:10px 0;color:white;font-size:clamp(20px,6.1vw,28px);}
 .quote-done .thanks-back-btn {background:var(--ink);color:#fff;}
 @media(prefers-reduced-motion:reduce){
   html {scroll-behavior:auto;}
