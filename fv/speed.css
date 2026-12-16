@@ -30,6 +30,7 @@ body {background:var(--surface);font-family:Helvetica,Arial,"Hiragino Kaku Gothi
 .meta-brand > img { width: min(38%, 156px); min-width: 0; }
 .meta-header-actions { display: flex; align-items: center; flex-shrink: 0; gap: 6px; }
 .meta-header-actions > * {
+  white-space: nowrap;
   display: grid;
   align-items: center;
   min-height: 48px;
@@ -38,7 +39,7 @@ body {background:var(--surface);font-family:Helvetica,Arial,"Hiragino Kaku Gothi
   border-radius: 8px;
   background: transparent;
 }
-.meta-header-call { width: clamp(72px, 23vw, 84px); }
+.meta-header-call { width: clamp(76px, 22.4vw, 94px); }
 
 
 .meta-dealer {
@@ -67,9 +68,9 @@ body {background:var(--surface);font-family:Helvetica,Arial,"Hiragino Kaku Gothi
 
 .meta-brand { border-color:#ddd; }
 .meta-header-actions .meta-header-call {
-  display:flex; align-items:center; justify-content:center; gap:5px;
+  display:flex; align-items:center; justify-content:center; gap:4px;
   background:var(--call); color:white; line-height:1.25; font-weight:800;
-  font-size:clamp(11px,3vw,14px);
+  font-size:clamp(11px,3.35vw,14px);
 }
 .meta-header-call svg, #fvTelCta svg { width:16px; height:16px; }
 .meta-header-call span { display:block; }
@@ -108,7 +109,7 @@ body {background:var(--surface);font-family:Helvetica,Arial,"Hiragino Kaku Gothi
 
 }
 @media (max-width: 340px) {
-  .meta-header-call { width: 67px; }
+  .meta-header-call { width: 73px; }
 
   .meta-brand { padding-inline: 8px; }
   .meta-dealer { gap: 6px; }
@@ -141,10 +142,10 @@ body {background:var(--surface);font-family:Helvetica,Arial,"Hiragino Kaku Gothi
 }
 
 .meta-header-actions .meta-header-quote {
-  background:var(--blue);color:white;font-size:clamp(11px,3.15vw,14px);font-weight:800;
+  background:var(--blue);color:white;font-size:clamp(11.5px,3.4vw,15px);font-weight:800;
   line-height:1.4;place-content:center;text-align:center;padding-inline:6px;letter-spacing:-.045em;
 }
-.meta-header-quote span {font-size:.88em;letter-spacing:.04em;}
+
 .meta-opening {--rail:clamp(88px,28vw,126px);}
 .meta-contact-rail {display:grid;align-items:center;min-height:var(--rail);background:#fff;}
 .quote-block {text-align:center;background:white;padding:0 4%;line-height:1.24;}
@@ -214,7 +215,7 @@ body {background:var(--surface);font-family:Helvetica,Arial,"Hiragino Kaku Gothi
 .promo-qty span {font-size:.78em;}
 #december-campaign strong {font-size:clamp(26px,7.8vw,38px);padding:.14em .08em .18em .26em;background:var(--red);position:relative;transform:rotate(-3deg);}
 .offer-copy {padding:26px var(--gutter) 0;}
-.offer-copy h2 {font-size:var(--title);line-height:1.25;letter-spacing:-.035em;}
+.offer-copy h2 {text-align:center;font-size:clamp(30px,8.85vw,42px);line-height:1.23;letter-spacing:-.035em;}
 .offer-copy h2 span {color:var(--red);}
 .offer-copy > p {margin:14px 0 18px;font-size:16px;line-height:1.7;}
 details {border-top:1px solid var(--line);}
@@ -250,6 +251,8 @@ details[open]>summary::after {background-size:100% 2px,0 0;}
 .product img {margin:auto;width:100%;max-height:clamp(146px,43vw,204px);object-fit:contain;filter:drop-shadow(1px 9px 6px #17181b21);}
 .gift img,.tough img {width:62%;transform:rotate(-9deg);}
 .product h3 {font-size:clamp(19px,5.5vw,27px);line-height:1.13;letter-spacing:-.04em;}
+.product.additional img {width:97%;}
+.product.additional .selling-point {font-size:clamp(16px,4.7vw,22px);}
 .product h3 small {font-size:.58em;letter-spacing:0;}
 .product-price {display:flex;align-items:flex-end;line-height:1;font-size:clamp(22px,6vw,29px);font-weight:800;margin:10px 0;color:var(--red);}
 .product-price span {font-size:.62em;color:var(--ink);line-height:1.18;}
@@ -263,8 +266,9 @@ details[open]>summary::after {background-size:100% 2px,0 0;}
 .catalog-controls,.catalog-dots {display:flex;align-items:center;justify-content:center;}
 .catalog-controls {gap:6px;padding:8px 0 2px;}
 .catalog-controls button {position:relative;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0;color:var(--ink);}
+.catalog-dots button {width:clamp(24px,8.25vw,40px);}
 .catalog-controls button::before {content:"";width:9px;height:9px;background:#989fa9;border-radius:12px;}
-.catalog-controls button[aria-current="true"]::before {background:#0047b5;width:24px;}
+.catalog-controls button[aria-current="true"]::before {background:#0047b5;width:19px;}
 .catalog-controls button[data-step]::before {width:34px;height:34px;background:white;border-radius:50%;border:1px solid #b2b5bd;}
 .catalog-controls button[data-step]::after {content:"";position:absolute;width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateX(-2px) rotate(45deg);}
 .catalog-controls button[data-step="-1"]::after {transform:translateX(2px) rotate(225deg);}

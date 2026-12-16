@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="284" height="344" viewBox="0 0 284 344"><defs>
+<linearGradient id="rim" x2=".15" y2="1"><stop offset="0" stop-color="#3f1e27"/><stop offset="0.16666666666666666" stop-color="#ae737d"/><stop offset="0.3333333333333333" stop-color="#3f1e27"/><stop offset="0.5" stop-color="#ae737d"/><stop offset="0.6666666666666666" stop-color="#3f1e27"/><stop offset="0.8333333333333334" stop-color="#ae737d"/><stop offset="1" stop-color="#3f1e27"/></linearGradient>
+<linearGradient id="metal" x2=".8" y2=".67"><stop offset="0" stop-color="#3f1e27"/><stop offset="0.3333333333333333" stop-color="#ae737d"/><stop offset="0.6666666666666666" stop-color="#693744"/><stop offset="1" stop-color="#4f2935"/></linearGradient>
+<linearGradient id="back" x2=".64" y2="1"><stop offset="0" stop-color="#ae737d"/><stop offset="0.5" stop-color="#693744"/><stop offset="1" stop-color="#4f2935"/></linearGradient>
+<linearGradient id="glass" x2=".6" y2="1"><stop offset="0" stop-color="#06060c"/><stop offset="0.3333333333333333" stop-color="#41435c"/><stop offset="0.6666666666666666" stop-color="#11111d"/><stop offset="1" stop-color="#030405"/></linearGradient>
+<linearGradient id="ring" x2=".31" y2="1"><stop offset="0" stop-color="#350f24"/><stop offset="0.3333333333333333" stop-color="#ffbeb0"/><stop offset="0.6666666666666666" stop-color="#c05668"/><stop offset="1" stop-color="#350f24"/></linearGradient>
+<linearGradient id="screen" x2=".32" y2="1"><stop offset="0" stop-color="#350f24"/><stop offset="0.5" stop-color="#c05668"/><stop offset="1" stop-color="#350f24"/></linearGradient>
+<radialGradient id="glow" cx=".4" cy=".26"><stop stop-color="#ffbeb0"/><stop offset=".8" stop-color="#c05668"/><stop offset="1" stop-color="#350f24"/></radialGradient>
+<clipPath id="screen-cut">
+<rect x="7" y="7" width="144" height="308" rx="21" fill="white"/>
+</clipPath></defs>
+<g transform="translate(8 4)">
+<rect x="0" y="0" width="158" height="322" rx="27" fill="#3f1e27"/><rect x="1" y="1" width="156" height="320" rx="26" fill="url(#rim)"/><rect x="-1" y="67" width="2" height="21" rx="1" fill="#3f1e27"/><rect x="-1" y="99" width="2" height="32" rx="1" fill="#3f1e27"/><rect x="157" y="80" width="2" height="45" rx="1" fill="#3f1e27"/>
+<rect x="3" y="3" width="152" height="316" rx="25" fill="url(#back)"/>
+<rect x="6" y="7" width="146" height="75" rx="22" fill="url(#metal)"/><g transform="translate(29 27) scale(0.9)"><circle r="21" fill="#0005" cy="1"/><circle r="20" fill="url(#rim)"/><circle r="18" fill="#101015" stroke="#121319"/><circle r="15.5" fill="url(#glass)"/><circle r="12" fill="#06070c"/><circle r="9" fill="url(#glass)"/><circle r="6" fill="#070712"/><circle cx="3" cy="-5" r="2.4" fill="#94a7e3" opacity=".5"/><circle cx="-5" cy="3" r="2" fill="#2e5488"/><path d="M-12 -12Q0 -22 12 -12" stroke="#fff" opacity=".4" stroke-width="1" fill="none"/></g><g transform="translate(29 62) scale(0.9)"><circle r="21" fill="#0005" cy="1"/><circle r="20" fill="url(#rim)"/><circle r="18" fill="#101015" stroke="#121319"/><circle r="15.5" fill="url(#glass)"/><circle r="12" fill="#06070c"/><circle r="9" fill="url(#glass)"/><circle r="6" fill="#070712"/><circle cx="3" cy="-5" r="2.4" fill="#94a7e3" opacity=".5"/><circle cx="-5" cy="3" r="2" fill="#2e5488"/><path d="M-12 -12Q0 -22 12 -12" stroke="#fff" opacity=".4" stroke-width="1" fill="none"/></g><g transform="translate(61 44) scale(0.9)"><circle r="21" fill="#0005" cy="1"/><circle r="20" fill="url(#rim)"/><circle r="18" fill="#101015" stroke="#121319"/><circle r="15.5" fill="url(#glass)"/><circle r="12" fill="#06070c"/><circle r="9" fill="url(#glass)"/><circle r="6" fill="#070712"/><circle cx="3" cy="-5" r="2.4" fill="#94a7e3" opacity=".5"/><circle cx="-5" cy="3" r="2" fill="#2e5488"/><path d="M-12 -12Q0 -22 12 -12" stroke="#fff" opacity=".4" stroke-width="1" fill="none"/></g><circle cx="134" cy="27" r="5" fill="#fffae9" stroke="#ffffff85" stroke-width="2"/>
+</g>
+<g transform="translate(117 18)">
+<rect x="-4" y="0" width="158" height="322" rx="27" fill="#10182328"/>
+<rect x="0" y="0" width="158" height="322" rx="27" fill="#3f1e27"/><rect x="1" y="1" width="156" height="320" rx="26" fill="url(#rim)"/><rect x="-1" y="67" width="2" height="21" rx="1" fill="#3f1e27"/><rect x="-1" y="99" width="2" height="32" rx="1" fill="#3f1e27"/><rect x="157" y="80" width="2" height="45" rx="1" fill="#3f1e27"/>
+<rect x="2" y="2" width="154" height="318" rx="25" fill="#0c0d11"/>
+<g clip-path="url(#screen-cut)">
+<rect x="0" y="0" width="158" height="322" rx="0" fill="url(#screen)"/>
+<ellipse cx="105" cy="115" rx="86" ry="180" transform="rotate(32 79 155)" fill="none" stroke="url(#ring)" stroke-width="15"/><ellipse cx="89" cy="148" rx="73" ry="160" transform="rotate(32 79 155)" fill="none" stroke="url(#ring)" stroke-width="15"/><ellipse cx="73" cy="181" rx="60" ry="140" transform="rotate(32 79 155)" fill="none" stroke="url(#ring)" stroke-width="15"/><ellipse cx="57" cy="214" rx="47" ry="120" transform="rotate(32 79 155)" fill="none" stroke="url(#ring)" stroke-width="15"/>
+</g>
+<rect x="55" y="11" width="48" height="13" rx="7" fill="#070709"/>
+<circle cx="95" cy="17" r="2.5" fill="#222637"/></g></svg>
