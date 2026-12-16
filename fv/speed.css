@@ -253,7 +253,6 @@ details[open]>summary::after {background-size:100% 2px,0 0;}
 .product h3 {font-size:clamp(19px,5.5vw,27px);line-height:1.13;letter-spacing:-.04em;}
 .product.additional img {width:97%;}
 .product.additional .selling-point {font-size:clamp(16px,4.7vw,22px);}
-.product h3 small {font-size:.58em;letter-spacing:0;}
 .product-price {display:flex;align-items:flex-end;line-height:1;font-size:clamp(22px,6vw,29px);font-weight:800;margin:10px 0;color:var(--red);}
 .product-price span {font-size:.62em;color:var(--ink);line-height:1.18;}
 .product-price b {font:bold 2.8em/.79 Helvetica,Arial,sans-serif;margin-inline:.08em;}
