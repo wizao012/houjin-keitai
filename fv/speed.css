@@ -321,17 +321,14 @@ details[open]>summary::after {background-size:100% 2px,0 0;}
 #chosen-model {white-space:pre-line;overflow-wrap:anywhere;margin:0 0 16px;padding:10px 12px;background:#f6f6f7;border-left:3px solid var(--red);font-weight:bold;}
 .form-row {margin-bottom:18px;}
 .form-row label {font-size:16px;}
-.form-row label :is(span,em),.extra summary em {font-style:normal;font-size:12px;border-radius:3px;padding:2px 6px;}
-.form-row label em,.extra summary em {color:#4a4b51;background:#eeeef0;}
+.form-row label :is(span,em) {font-style:normal;font-size:12px;border-radius:3px;padding:2px 6px;}
+.form-row label em {color:#4a4b51;background:#eeeef0;}
 .form-row :is(input,select,textarea) {min-height:48px;border-radius:6px;border-color:#a1a2a7;}
 .form-row ::placeholder {color:#686970;}
 .document-check {background:#f6f6f7;border:0;border-radius:6px;padding:14px;}
 .document-check p,.document-check li,.document-check-radio {font-size:14px;}
 .document-check-radio {min-height:44px;}
 .document-check-radio input {width:18px;height:18px;}
-.extra {border-bottom:1px solid var(--line);margin:8px 0 16px;}
-.extra summary {font-size:clamp(14px,4vw,16px);gap:6px;}
-.extra summary em {margin-right:auto;}
 .meta-page .submit-btn {animation:none;box-shadow:none;min-height:60px;padding:12px 6px;font-size:clamp(18px,5.3vw,24px);}
 .meta-page .submit-btn:disabled {opacity:.65;}
 .privacy-consent {font-size:13px;line-height:1.65;white-space:normal;}
