@@ -1,8 +1,15 @@
-.meta-dealer { position: relative; }
+.meta-brand { border-color:#ddd; }
+.meta-header-call img { filter:grayscale(1); }
+.meta-dealer { position: relative; color:#151619; }
+@media (min-width:341px) {
+  .meta-dealer img:first-child { width:114px; }
+}
+.meta-dealer-label { font-weight:800; }
+.meta-page .meta-opening { background:#f4f4f5; }
 #motion-toggle {
   position: absolute; inset-inline-end: 6px; top: 50%; transform: translateY(-50%);
   padding: 0 6px; min-height: 28px; min-width: 54px; font-size: 12px;
-  font-weight: 600; color: #183c56; background: none; border: 0;
+  font-weight: 600; color: #333438; background: none; border: 0;
 }
 #motion-toggle::before {
   display: inline-block; content: ""; margin-right: 5px;
@@ -12,7 +19,7 @@
   box-sizing: border-box; width: 8px; height: 10px;
   border: solid currentColor; border-width: 0 3px;
 }
-.hero-film { display: grid; place-items: center; background: #00465f; }
+.hero-film { display: grid; place-items: center; background: linear-gradient(115deg,#e2e3e6,#fafafa 48%,#e2e3e6); }
 #hero-video {
   display: block; width: 100%; height: auto; aspect-ratio: 4/5;
   object-fit: contain;
@@ -56,18 +63,18 @@
 
 .meta-contact-rail .quote-primary {
   position: relative; display: flex; justify-content: center; align-items: center;
-  min-height: 48px; border-radius: 999px; isolation: isolate; overflow: hidden;
-  background: linear-gradient(115deg,#ffed52,#ffe21b);
-  color: #071d40; font-weight: 800; font-size: clamp(17px,5.4vw,22px);
+  min-height: 48px; border-radius: 9px; isolation: isolate; overflow: hidden;
+  background: linear-gradient(115deg,#e50b31,#c40627);
+  color: #fff; font-weight: 800; font-size: clamp(17px,5.4vw,22px);
   letter-spacing: -.035em; line-height: 1.1;
-  box-shadow: inset 0 1px 0 #fff9, 0 4px 0 #eab51c;
+  box-shadow: inset 0 1px 0 #ffffff42, 0 3px 0 #8b031d;
   touch-action: manipulation;
 }
 
 .quote-primary svg { position: absolute; right: 12px; }
 
 .meta-page .meta-contact-rail .quote-primary:active {
-  translate: 0 3px; box-shadow: 0 1px 0 #cf9211; scale:1;
+  translate: 0 3px; box-shadow: 0 1px 0 #8b031d; scale:1;
 }
 @media (prefers-reduced-motion: no-preference) {
   .meta-contact-rail .quote-primary::after {
@@ -88,13 +95,13 @@
 
 .meta-opening .meta-contact-rail {
   grid-template-columns: 2fr 1fr; gap: 9px; padding: 7px 10px 10px;
-  background:#00465f;
+  background:#17181b;
 }
 
 .meta-contact-rail .meta-phone img { display:none; }
 .meta-contact-rail .meta-phone {
-  color: #00465f; background: #fff; border-radius: 999px;
-  box-shadow: 0 3px 0 #bed6df; min-height: 48px;
+  color: #16171a; background: #fff; border-radius: 9px;
+  box-shadow: 0 3px 0 #a1a2a7; min-height: 48px;
 }
 .phone-short {
   display:flex; align-items:center; justify-content:center; gap:3px;
