@@ -11,16 +11,41 @@
     button.textContent = playing ? '停止' : '再生';
     button.setAttribute('aria-label', playing ? '動画を一時停止' : '動画を再生');
   }
+  // Pages can respond to a two-byte probe with the whole file. Reuse
+  // that response as a seekable local object instead of downloading twice.
+  let sourceReady = false;
+  let preparing = false;
+  async function prepare() {
+    if (preparing) return;
+    preparing = true;
+    const url = video.getAttribute('src');
+    try {
+      const result = await fetch(url, {headers: {Range: 'bytes=0-1'}});
+      if (result.status === 200) {
+        const file = await result.blob();
+        if (file.size > 2) video.src = URL.createObjectURL(file);
+      }
+    } catch {
+      // Fall back to the original MP4 if the probe was blocked.
+    }
+    sourceReady = true;
+    update();
+  }
   function update() {
     if (wanted && visible && !document.hidden) {
+      if (!sourceReady) {
+        prepare();
+        return;
+      }
+      video.autoplay = true;
       video.play().catch(sync);
     } else {
+      video.autoplay = false;
       video.pause();
     }
   }
   button.addEventListener('click', () => {
     wanted = video.paused;
-    video.autoplay = wanted;
     update();
   });
   for (const event of ['play', 'playing', 'pause', 'ended']) video.addEventListener(event, sync);
@@ -38,7 +63,6 @@
   window.addEventListener('pageshow', update);
   if (reduce.addEventListener) reduce.addEventListener('change', () => {
     wanted = !reduce.matches;
-    video.autoplay = wanted;
     update();
   });
   if ('IntersectionObserver' in window) {
@@ -49,6 +73,5 @@
   }
   sync();
   button.hidden = false;
-  video.autoplay = wanted;
   update();
 })();
