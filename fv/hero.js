@@ -56,7 +56,7 @@
     const cover = document.createElement('img');
     cover.src = video.poster;
     cover.alt = '社員のスマホ、まとめてお任せ！';
-    cover.style.cssText = 'display:block;width:100%;max-height:calc(100svh - 163px);object-fit:contain';
+    cover.className = 'film-fallback';
     video.after(cover);
   }, {once: true});
   document.addEventListener('visibilitychange', update);
@@ -74,4 +74,25 @@
   sync();
   button.hidden = false;
   update();
+})();
+
+(() => {
+  const december = document.querySelector('#december-title');
+  const regular = document.querySelector('#regular-title');
+  const promo = document.querySelector('#december-campaign');
+  const start = Date.parse('2026-12-01T00:00:00+09:00');
+  const end = Date.parse('2027-01-01T00:00:00+09:00');
+  let timer;
+  function showCurrentOffer() {
+    clearTimeout(timer);
+    const now = Date.now();
+    const active = now >= start && now < end;
+    december.hidden = !active;
+    regular.hidden = active;
+    promo.hidden = !active;
+    if (now < end) timer = setTimeout(showCurrentOffer, Math.min(2147483647, (now < start ? start : end) - now + 50));
+  }
+  showCurrentOffer();
+  window.addEventListener('pageshow', showCurrentOffer);
+  document.addEventListener('visibilitychange', showCurrentOffer);
 })();
